@@ -27,7 +27,7 @@ class AlumniService {
             return nil
         }
 
-        //Components copied from AI because I was getting weird no-responses unless I only searched by one name
+        //Components stuff copied from AI because I was getting weird no-responses unless I only searched by one name
         var components = URLComponents(
             string: "https://api.balldontlie.io/v1/players"
         )

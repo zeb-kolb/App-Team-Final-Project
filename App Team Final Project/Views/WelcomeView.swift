@@ -30,26 +30,32 @@ struct WelcomeView: View {
                 
                 VStack {
                     Text("UNC Tracker")
-                        .font(.system(size: 22, weight: .semibold))
+                        .font(.system(size: 32, weight: .semibold))
                     
                     Text("See how your favorite UNC Basketball alumni are doing in the NBA")
                         .multilineTextAlignment(.center)
+                        .font(.title2)
+                        .foregroundStyle(.secondary)
                         
                 }
                 .padding(.horizontal, 32)
+                .padding(.vertical, 12)
                 
             Spacer()
             VStack {
-                Capsule_Button(label: "Search for a player", tint: .clear, action: {
+                Capsule_Button(label: "Search for a player", tint: .clear , action: {
                     isShowingSearch = true
-                })
+                }, prominent: false
+                )
                     
                 Capsule_Button(
                     label: "Use default selection",
                     tint: .accent,
                     action: {
                         onUseDefault()
-                })
+                },
+                    prominent: true
+                )
                 }
             .padding(.horizontal, 32)
             }

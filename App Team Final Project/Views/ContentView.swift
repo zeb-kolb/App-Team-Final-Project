@@ -26,6 +26,7 @@ struct ContentView: View {
 
         }
     }
+    
     var body: some View {
         if welcomeViewHidden {
             AppView(Players: $Players, onSubmit: { searchString in

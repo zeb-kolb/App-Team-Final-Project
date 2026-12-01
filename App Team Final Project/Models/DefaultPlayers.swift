@@ -14,7 +14,7 @@ var DefaultPlayerNames: [String] = [
     "Drake Powell",
     "Harrison Ingram",
     "Tony Bradley",
-    "Cormac Ryan",
+   // "Cormac Ryan",
     "Pete Nance",
     "Leaky Black",
     "Walker Kessler"

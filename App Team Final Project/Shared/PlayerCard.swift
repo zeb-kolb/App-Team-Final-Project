@@ -29,11 +29,13 @@ struct PlayerCard: View {
                     image in
                     image.resizable()
                         .scaledToFill()
+                        .clipped()
                 } placeholder: {
                     Image("headshot_placeholder")
                         .resizable()
                         .scaledToFit()
                 }
+                .clipped()
                 .clipShape(
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
                 )
@@ -111,10 +113,10 @@ struct PlayerCard: View {
             }
             .padding(.horizontal, 12)
         }
+        .clipped()
         .frame(height: 140)
-        .background(.ultraThinMaterial)
+        .background(.white)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .glassEffect()
     }
 }
 

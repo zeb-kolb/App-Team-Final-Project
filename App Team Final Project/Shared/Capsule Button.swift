@@ -11,18 +11,27 @@ struct Capsule_Button: View {
     let label: String
     let tint: Color
     let action: () -> Void
+    let prominent: Bool
+
     var body: some View {
-        Button(action: action) {
+        let button = Button(action: action) {
             Text(label)
-                .font(.system(size: 17, weight: .medium))
+                .font(.system(size: 20, weight: .medium))
                 .frame(maxWidth: .infinity, maxHeight: 52)
         }
         .buttonStyle(.plain)
-        .background {
-            Capsule()
-                .fill(.ultraThinMaterial)
-                .fill(tint)
-                .glassEffect()
+        .padding(.vertical, 4)
+
+        if prominent {
+            button.buttonStyle(.glassProminent).glassEffect(
+                .regular.tint(tint.opacity(0.8)).interactive(),
+                in: .capsule
+            )
+        } else {
+            button.glassEffect(
+                .regular.tint(tint.opacity(0.45)).interactive(),
+                in: .capsule
+            )
         }
     }
 }
@@ -31,6 +40,7 @@ struct Capsule_Button: View {
     Capsule_Button(
         label: "Example Action",
         tint: .accentColor,
-        action: {}
+        action: {},
+        prominent: false
     )
 }
