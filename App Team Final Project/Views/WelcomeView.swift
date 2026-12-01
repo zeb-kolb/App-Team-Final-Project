@@ -40,13 +40,15 @@ struct WelcomeView: View {
                 
             Spacer()
             VStack {
-                Capsule_Button(label: "Use default selection", tint: .clear, action: {})
+                Capsule_Button(label: "Search for a player", tint: .clear, action: {
+                    isShowingSearch = true
+                })
                     
                 Capsule_Button(
-                    label: "Search for a player",
+                    label: "Use default selection",
                     tint: .accent,
                     action: {
-                        isShowingSearch = true
+                        onUseDefault()
                 })
                 }
             .padding(.horizontal, 32)
